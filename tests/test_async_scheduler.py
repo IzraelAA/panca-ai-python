@@ -138,6 +138,8 @@ class AsyncSchedulerTests(unittest.IsolatedAsyncioTestCase):
             await asyncio.sleep(0)
             if task.action == "sync":
                 raise asyncio.CancelledError
+            # Jika run_due kembali sebelum semua tugas selesai, tugas ini belum tercatat.
+            await asyncio.sleep(0.01)
             completed.append(task.action)
 
         scheduler = AsyncScheduler(users, AsyncTaskExecutor(handler))

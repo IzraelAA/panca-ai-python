@@ -24,6 +24,9 @@
 | `task_scheduler/users.py` | Kuota dan jumlah eksekusi per pengguna |
 | `task_scheduler/executor.py` | Simulasi bawaan, dukungan fungsi penangan, dan log eksekusi |
 | `task_scheduler/scheduler.py` | Pencocokan jadwal, pemeriksaan kuota, dan penerusan tugas ke eksekutor |
+| `task_scheduler/strategies.py` | Strategi aksi dan pemilih strategi (opsional 1) |
+| `task_scheduler/async_executor.py` | Eksekutor asinkron dengan fungsi penangan yang ditunggu (opsional 2) |
+| `task_scheduler/async_scheduler.py` | Penjadwal asinkron dengan pencadangan kuota per pengguna (opsional 2) |
 | `import datetime.py` | Contoh konfigurasi dan cara menjalankan skrip dari terminal |
 | `tests/` | Pengujian unit dan pengujian fungsi utama skrip |
 
