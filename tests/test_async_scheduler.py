@@ -173,7 +173,7 @@ class AsyncSchedulerTests(unittest.IsolatedAsyncioTestCase):
         # Cadangan yang tertinggal akan membuat tugas ini menunggu selamanya.
         block = False
         with self.assertLogs("task_scheduler.async_executor", level="INFO"):
-            await asyncio.wait_for(scheduler.run_due([self.sync], now=NOW), timeout=1)
+            await run_due(scheduler, [self.sync])
 
         self.assertEqual(completed, ["sync"])
         self.assertEqual(users.remaining("alice"), 0)
